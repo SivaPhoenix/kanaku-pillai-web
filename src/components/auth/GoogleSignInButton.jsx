@@ -6,7 +6,9 @@ export function GoogleSignInButton({ onCredential, onError }) {
   const { scheme } = useTheme();
   if (!config.googleClientId) return null;
   return (
-    <div className="flex justify-center">
+    // Google's iframe page is light; a dark page colour-scheme makes the browser paint the iframe backdrop white
+    // (visible around the button corners). Matching the iframe's scheme keeps the backdrop transparent.
+    <div className="flex justify-center [&_iframe]:scheme-light">
       <GoogleLogin
         text="continue_with"
         shape="rectangular"
