@@ -37,6 +37,19 @@ function Tile({ label, tone, minor, money, hidden }) {
   );
 }
 
+function previousClosedMonth() {
+  const date = new Date();
+  date.setDate(1);
+  date.setMonth(date.getMonth() - 1);
+  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}`;
+}
+
+function monthLabel(month, locale) {
+  return new Intl.DateTimeFormat(locale, { month: "long", year: "numeric" }).format(
+    new Date(`${month}-01T12:00:00`),
+  );
+}
+
 export function AccountsPage() {
   const { currencyCode, locale } = useSettings();
   const money = { currencyCode, locale };
@@ -80,10 +93,7 @@ export function AccountsPage() {
           <p className="text-[13px] font-semibold text-text">Balance history</p>
           <p className="text-[13px] text-text-muted">
             {asOfMonth
-              ? `Closing balances as of ${new Intl.DateTimeFormat(locale, {
-                  month: "long",
-                  year: "numeric",
-                }).format(new Date(`${asOfMonth}-01T12:00:00`))}`
+              ? `Closing balances as of ${monthLabel(asOfMonth, locale)}`
               : "Showing current account balances"}
           </p>
         </div>
@@ -95,12 +105,7 @@ export function AccountsPage() {
             id="account-balance-month"
             type="month"
             value={asOfMonth}
-            max={(() => {
-              const date = new Date();
-              date.setDate(1);
-              date.setMonth(date.getMonth() - 1);
-              return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}`;
-            })()}
+            max={previousClosedMonth()}
             onChange={(event) => setAsOfMonth(event.target.value)}
             className="min-h-10 rounded-lg border border-border bg-surface px-3 text-sm text-text"
           />
