@@ -117,7 +117,10 @@ export function AccountsPage() {
         </div>
       </section>
 
-      <section aria-label="Net worth" className="flex flex-col gap-4 rounded-2xl surface-l2 p-5">
+      <section
+        aria-label="Net worth"
+        className="flex flex-col gap-4 rounded-2xl surface-l2 p-5"
+      >
         <div className="@container min-w-0">
           <p className="text-[13px] font-semibold text-text-muted-2">
             {asOfMonth ? "Net worth at month-end" : "Net worth"}
