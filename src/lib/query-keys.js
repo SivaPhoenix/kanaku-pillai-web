@@ -1,7 +1,7 @@
 // Every TanStack Query key in one place, so mutations invalidate exactly what they change.
 export const queryKeys = {
   accounts: (params = {}) => ["accounts", "list", params],
-  accountSummary: () => ["accounts", "summary"],
+  accountSummary: (params = {}) => ["accounts", "summary", params],
   account: (id, month) => ["accounts", "detail", id, month ?? null],
   categories: (params = {}) => ["categories", "list", params],
   transactions: (filters = {}) => ["transactions", "list", filters],
@@ -15,6 +15,4 @@ export const queryKeys = {
   recurrences: () => ["recurrences"],
   sessions: () => ["me", "sessions"],
 };
-
-// What a change to entries affects: lists, day views, stats, balances and category usage counts.
 export const LEDGER_SCOPES = [["transactions"], ["stats"], ["accounts"], ["categories"]];
