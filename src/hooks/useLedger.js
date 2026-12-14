@@ -1,6 +1,11 @@
 import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
-  accountsApi, categoriesApi, favouritesApi, recurrencesApi, statsApi, transactionsApi,
+  accountsApi,
+  categoriesApi,
+  favouritesApi,
+  recurrencesApi,
+  statsApi,
+  transactionsApi,
 } from "../lib/ledger-api.js";
 import { LEDGER_SCOPES, queryKeys } from "../lib/query-keys.js";
 
