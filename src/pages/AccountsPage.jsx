@@ -107,7 +107,7 @@ export function AccountsPage() {
             value={asOfMonth}
             max={previousClosedMonth()}
             onChange={(event) => setAsOfMonth(event.target.value)}
-            className="min-h-10 rounded-lg border border-border bg-surface px-3 text-sm text-text"
+            className="border-border bg-surface min-h-10 rounded-lg border px-3 text-sm text-text"
           />
           {asOfMonth ? (
             <Button variant="ghost" size="sm" onClick={() => setAsOfMonth("")}>
