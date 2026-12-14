@@ -1,7 +1,6 @@
 import { api, apiDownload } from "./api.js";
 
 // One function per backend endpoint (kanaku-pillai-backend docs/api/README.md). Pages never build URLs themselves.
-
 const query = (params = {}) => {
   const search = new URLSearchParams();
   for (const [key, value] of Object.entries(params)) {
@@ -21,8 +20,9 @@ export const meApi = {
 };
 
 export const accountsApi = {
-  list: ({ includeArchived = false } = {}) => api.get(`/accounts${query({ includeArchived })}`),
-  summary: () => api.get("/accounts/summary"),
+  list: ({ includeArchived = false, asOfMonth } = {}) =>
+    api.get(`/accounts${query({ includeArchived, asOfMonth })}`),
+  summary: ({ asOfMonth } = {}) => api.get(`/accounts/summary${query({ asOfMonth })}`),
   get: (id, { month } = {}) => api.get(`/accounts/${id}${query({ month })}`),
   create: (body) => api.post("/accounts", body),
   update: (id, body) => api.patch(`/accounts/${id}`, body),
@@ -44,7 +44,6 @@ export const categoriesApi = {
   reorder: (kind, ids) => api.put("/categories/order", { kind, ids }),
 };
 
-// filters: { from, to, type, accountId, categoryId, q, min, max, cursor, limit }
 export const transactionsApi = {
   list: (filters = {}) => api.getPage(`/transactions${query(filters)}`),
   summary: (filters = {}) => api.get(`/transactions/summary${query(filters)}`),

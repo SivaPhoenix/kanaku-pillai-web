@@ -11,15 +11,19 @@ import { LEDGER_SCOPES, queryKeys } from "../lib/query-keys.js";
 
 // Data hooks for every ledger screen. Server state lives only here (TanStack Query), never copied into component state.
 
-export function useAccounts({ includeArchived = false } = {}) {
+export function useAccounts({ includeArchived = false, asOfMonth } = {}) {
+  const params = { includeArchived, asOfMonth };
   return useQuery({
-    queryKey: queryKeys.accounts({ includeArchived }),
-    queryFn: () => accountsApi.list({ includeArchived }),
+    queryKey: queryKeys.accounts(params),
+    queryFn: () => accountsApi.list(params),
   });
 }
 
-export function useAccountSummary() {
-  return useQuery({ queryKey: queryKeys.accountSummary(), queryFn: accountsApi.summary });
+export function useAccountSummary(params = {}) {
+  return useQuery({
+    queryKey: queryKeys.accountSummary(params),
+    queryFn: () => accountsApi.summary(params),
+  });
 }
 
 export function useAccount(id, { month } = {}) {

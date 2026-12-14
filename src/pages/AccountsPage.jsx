@@ -37,15 +37,30 @@ function Tile({ label, tone, minor, money, hidden }) {
   );
 }
 
+function previousClosedMonth() {
+  const date = new Date();
+  date.setDate(1);
+  date.setMonth(date.getMonth() - 1);
+  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}`;
+}
+
+function monthLabel(month, locale) {
+  return new Intl.DateTimeFormat(locale, { month: "long", year: "numeric" }).format(
+    new Date(`${month}-01T12:00:00`),
+  );
+}
+
 export function AccountsPage() {
   const { currencyCode, locale } = useSettings();
   const money = { currencyCode, locale };
   const [hidden, setHidden] = useState(false);
   const [form, setForm] = useState({ open: false, account: null });
+  const [asOfMonth, setAsOfMonth] = useState("");
 
-  const summary = useAccountSummary();
-  const accountsQuery = useAccounts();
-  const allQuery = useAccounts({ includeArchived: true });
+  const balanceParams = { asOfMonth: asOfMonth || undefined };
+  const summary = useAccountSummary(balanceParams);
+  const accountsQuery = useAccounts(balanceParams);
+  const allQuery = useAccounts({ includeArchived: true, ...balanceParams });
   const accounts = accountsQuery.data ?? [];
   const archived = (allQuery.data ?? []).filter((a) => a.archived);
   const defaultBank =
@@ -70,9 +85,43 @@ export function AccountsPage() {
         }
       />
 
+      <section
+        aria-label="Balance history"
+        className="flex flex-wrap items-center justify-between gap-3 rounded-xl surface-l1 p-3"
+      >
+        <div className="min-w-0">
+          <p className="text-[13px] font-semibold text-text">Balance history</p>
+          <p className="text-[13px] text-text-muted">
+            {asOfMonth
+              ? `Closing balances as of ${monthLabel(asOfMonth, locale)}`
+              : "Showing current account balances"}
+          </p>
+        </div>
+        <div className="flex items-center gap-2">
+          <label htmlFor="account-balance-month" className="sr-only">
+            View closing balance for month
+          </label>
+          <input
+            id="account-balance-month"
+            type="month"
+            value={asOfMonth}
+            max={previousClosedMonth()}
+            onChange={(event) => setAsOfMonth(event.target.value)}
+            className="border-border bg-surface min-h-10 rounded-lg border px-3 text-sm text-text"
+          />
+          {asOfMonth ? (
+            <Button variant="ghost" size="sm" onClick={() => setAsOfMonth("")}>
+              Current
+            </Button>
+          ) : null}
+        </div>
+      </section>
+
       <section aria-label="Net worth" className="flex flex-col gap-4 rounded-2xl surface-l2 p-5">
         <div className="@container min-w-0">
-          <p className="text-[13px] font-semibold text-text-muted-2">Net worth</p>
+          <p className="text-[13px] font-semibold text-text-muted-2">
+            {asOfMonth ? "Net worth at month-end" : "Net worth"}
+          </p>
           {summary.isError ? (
             <Alert className="mt-2">
               <p>Couldn't load net worth.</p>
