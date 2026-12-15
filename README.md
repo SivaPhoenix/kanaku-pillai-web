@@ -4,7 +4,15 @@ Responsive web app for **Kanaku Pillai** (கணக்குப் பிள்�
 
 **Stack:** React 19 · Vite 8 · JavaScript · Tailwind CSS v4 (the only styling system; tokens on `:root` in `src/index.css`) · React Router 7 · TanStack Query · react-hook-form + Zod · react-icons (Lucide)
 
-**Status:** app shell, design system and auth are built. Email/password sign-up and sign-in, Google sign-in, session restore, sign-out and the Settings appearance switch all work against the backend. Month, Daily, Stats, Accounts, Search and Lists show their empty states until the backend ledger endpoints exist.
+**Live demo:** https://kanaku-pillai-web.vercel.app
+
+**Status:** fully integrated with the [backend](https://github.com/SivaPhoenix/kanaku-pillai-backend) v1 API. Built and working:
+
+- **Auth:** email/password sign-up and sign-in, Google sign-in, email verification, forgot/reset password, session restore, active-session management, change password and account deletion
+- **Ledger:** add, edit, duplicate, delete and restore transactions; transfers; repeat rules; favourites
+- **Views:** Month and Daily ledgers, Stats (category donut, daily bars, trends), Accounts with live balances, net worth and historical month-end balances, Search with filters
+- **Lists and settings:** custom categories with icons and colours, currency, profile and light/dark theme
+- **Quality:** Vitest + Testing Library tests, ESLint and Prettier, CI on every push and PR
 
 ## Getting started
 
@@ -49,4 +57,4 @@ Requirements: Node.js 22.13 or newer, and the [backend](https://github.com/SivaP
 ## Related repos
 
 - [kanaku-pillai-backend](https://github.com/SivaPhoenix/kanaku-pillai-backend): Node + Express + MongoDB API
-- [kanaku-pillai-app](https://github.com/SivaPhoenix/kanaku-pillai-app): Expo + NativeWind mobile app
+- kanaku-pillai-app: Expo + NativeWind mobile app (private, in progress)
